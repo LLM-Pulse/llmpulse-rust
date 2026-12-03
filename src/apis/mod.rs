@@ -125,6 +125,7 @@ pub mod fact_check_api;
 pub mod geo_audits_api;
 pub mod geo_writer_api;
 pub mod health_api;
+pub mod locations_api;
 pub mod mentions_citations_api;
 pub mod metrics_api;
 pub mod owned_media_communities_api;

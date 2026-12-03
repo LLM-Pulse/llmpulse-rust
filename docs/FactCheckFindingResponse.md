@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **status** | **Status** |  (enum: confirmed, partly_true, not_error) | 
 **fixed_at** | Option<**chrono::DateTime<chrono::FixedOffset>**> | When someone marked the source of the error fixed | [optional]
 **project_id** | **i32** |  | 
+**fact_sheet** | Option<[**models::FactCheckSheetRef**](FactCheckSheetRef.md)> |  | [optional]
 **from** | Option<**chrono::NaiveDate**> |  | [optional]
 **to** | Option<**chrono::NaiveDate**> |  | [optional]
 **explanation** | Option<**String**> | Why the claim is wrong | [optional]

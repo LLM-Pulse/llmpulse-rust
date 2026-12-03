@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 ## list_all_citations
 
-> models::AllCitationsResponse list_all_citations(project_id, competitors, page, per_page, model, collection_id, prompt, from, to, output, country_code, language_code, prompt_type, brand_kind, range)
+> models::AllCitationsResponse list_all_citations(project_id, competitors, page, per_page, model, collection_id, prompt, from, to, output, country_code, location_id, language_code, prompt_type, brand_kind, range)
 List all citations (brand + competitor)
 
 Unified citations stream with an `actor_type` field on each record. Includes visible citations and background source references; background references use position 0, meaning no visible rank.
@@ -36,6 +36,7 @@ Name | Type | Description  | Required | Notes
 **to** | Option<**chrono::DateTime<chrono::FixedOffset>**> | End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. Sent without from, the window covers the 30 days that end on it. |  |
 **output** | Option<**String**> | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON. |  |
 **country_code** | Option<**String**> | One ISO country code or a comma-separated list (e.g. US,GB,DE) |  |
+**location_id** | Option<**String**> | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. |  |
 **language_code** | Option<**String**> | One ISO language code or a comma-separated list (e.g. en,es,de) |  |
 **prompt_type** | Option<**String**> | One prompt type or a comma-separated list: informational, navigational, commercial, transactional |  |
 **brand_kind** | Option<**String**> | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. |  |
@@ -59,7 +60,7 @@ Name | Type | Description  | Required | Notes
 
 ## list_all_mentions
 
-> models::AllMentionsResponse list_all_mentions(project_id, competitors, page, per_page, model, collection_id, prompt, from, to, output, country_code, language_code, prompt_type, brand_kind, range)
+> models::AllMentionsResponse list_all_mentions(project_id, competitors, page, per_page, model, collection_id, prompt, from, to, output, country_code, location_id, language_code, prompt_type, brand_kind, range)
 List all mentions (brand + competitor)
 
 Unified mentions stream. Each record has an `actor_type` field (`project` or `competitor`) so the same payload covers both.
@@ -80,6 +81,7 @@ Name | Type | Description  | Required | Notes
 **to** | Option<**chrono::DateTime<chrono::FixedOffset>**> | End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. Sent without from, the window covers the 30 days that end on it. |  |
 **output** | Option<**String**> | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON. |  |
 **country_code** | Option<**String**> | One ISO country code or a comma-separated list (e.g. US,GB,DE) |  |
+**location_id** | Option<**String**> | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. |  |
 **language_code** | Option<**String**> | One ISO language code or a comma-separated list (e.g. en,es,de) |  |
 **prompt_type** | Option<**String**> | One prompt type or a comma-separated list: informational, navigational, commercial, transactional |  |
 **brand_kind** | Option<**String**> | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. |  |
@@ -103,7 +105,7 @@ Name | Type | Description  | Required | Notes
 
 ## list_citations
 
-> models::CitationsResponse list_citations(project_id, page, per_page, model, collection_id, country_code, language_code, prompt, from, to, output, prompt_type, brand_kind, range)
+> models::CitationsResponse list_citations(project_id, page, per_page, model, collection_id, country_code, location_id, language_code, prompt, from, to, output, prompt_type, brand_kind, range)
 List brand citations
 
 Includes visible citations and background source references. Background references use position 0, meaning no visible rank.
@@ -119,6 +121,7 @@ Name | Type | Description  | Required | Notes
 **model** | Option<**String**> | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. |  |
 **collection_id** | Option<**String**> | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. |  |
 **country_code** | Option<**String**> | One ISO country code or a comma-separated list (e.g. US,GB,DE) |  |
+**location_id** | Option<**String**> | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. |  |
 **language_code** | Option<**String**> | One ISO language code or a comma-separated list (e.g. en,es,de) |  |
 **prompt** | Option<**u32**> | Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. |  |
 **from** | Option<**chrono::DateTime<chrono::FixedOffset>**> | Start of the window. Sent alone, the window runs from it to the end of today. A from later than to, or a window longer than 1,500 days, returns 422 ERR_INVALID_PARAM. |  |
@@ -146,7 +149,7 @@ Name | Type | Description  | Required | Notes
 
 ## list_competitor_citations
 
-> models::CompetitorCitationsResponse list_competitor_citations(project_id, competitors, page, per_page, model, collection_id, prompt, from, to, output, country_code, language_code, prompt_type, brand_kind, range)
+> models::CompetitorCitationsResponse list_competitor_citations(project_id, competitors, page, per_page, model, collection_id, prompt, from, to, output, country_code, location_id, language_code, prompt_type, brand_kind, range)
 List competitor citations
 
 Includes visible citations and background source references. Background references use position 0, meaning no visible rank.
@@ -167,6 +170,7 @@ Name | Type | Description  | Required | Notes
 **to** | Option<**chrono::DateTime<chrono::FixedOffset>**> | End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. Sent without from, the window covers the 30 days that end on it. |  |
 **output** | Option<**String**> | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON. |  |
 **country_code** | Option<**String**> | One ISO country code or a comma-separated list (e.g. US,GB,DE) |  |
+**location_id** | Option<**String**> | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. |  |
 **language_code** | Option<**String**> | One ISO language code or a comma-separated list (e.g. en,es,de) |  |
 **prompt_type** | Option<**String**> | One prompt type or a comma-separated list: informational, navigational, commercial, transactional |  |
 **brand_kind** | Option<**String**> | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. |  |
@@ -190,7 +194,7 @@ Name | Type | Description  | Required | Notes
 
 ## list_competitor_mentions
 
-> models::CompetitorMentionsResponse list_competitor_mentions(project_id, competitors, page, per_page, model, collection_id, prompt, from, to, output, country_code, language_code, prompt_type, brand_kind, range)
+> models::CompetitorMentionsResponse list_competitor_mentions(project_id, competitors, page, per_page, model, collection_id, prompt, from, to, output, country_code, location_id, language_code, prompt_type, brand_kind, range)
 List competitor mentions
 
 ### Parameters
@@ -209,6 +213,7 @@ Name | Type | Description  | Required | Notes
 **to** | Option<**chrono::DateTime<chrono::FixedOffset>**> | End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. Sent without from, the window covers the 30 days that end on it. |  |
 **output** | Option<**String**> | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON. |  |
 **country_code** | Option<**String**> | One ISO country code or a comma-separated list (e.g. US,GB,DE) |  |
+**location_id** | Option<**String**> | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. |  |
 **language_code** | Option<**String**> | One ISO language code or a comma-separated list (e.g. en,es,de) |  |
 **prompt_type** | Option<**String**> | One prompt type or a comma-separated list: informational, navigational, commercial, transactional |  |
 **brand_kind** | Option<**String**> | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. |  |
@@ -232,7 +237,7 @@ Name | Type | Description  | Required | Notes
 
 ## list_mentions
 
-> models::MentionsResponse list_mentions(project_id, page, per_page, model, collection_id, country_code, language_code, prompt, from, to, output, prompt_type, brand_kind, range)
+> models::MentionsResponse list_mentions(project_id, page, per_page, model, collection_id, country_code, location_id, language_code, prompt, from, to, output, prompt_type, brand_kind, range)
 List brand mentions
 
 ### Parameters
@@ -246,6 +251,7 @@ Name | Type | Description  | Required | Notes
 **model** | Option<**String**> | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. |  |
 **collection_id** | Option<**String**> | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. |  |
 **country_code** | Option<**String**> | One ISO country code or a comma-separated list (e.g. US,GB,DE) |  |
+**location_id** | Option<**String**> | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. |  |
 **language_code** | Option<**String**> | One ISO language code or a comma-separated list (e.g. en,es,de) |  |
 **prompt** | Option<**u32**> | Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. |  |
 **from** | Option<**chrono::DateTime<chrono::FixedOffset>**> | Start of the window. Sent alone, the window runs from it to the end of today. A from later than to, or a window longer than 1,500 days, returns 422 ERR_INVALID_PARAM. |  |

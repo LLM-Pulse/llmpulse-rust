@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **collection_ids** | Option<**Vec<i32>**> |  | [optional]
 **domains** | Option<**Vec<String>**> |  | [optional]
 **country_code** | Option<**String**> | Comma-separated country codes | [optional]
+**location_id** | Option<**String**> | The location_id parameter as sent (one id, none, or a comma-separated list) | [optional]
 **language_code** | Option<**String**> | Comma-separated language codes | [optional]
 **prompt** | Option<**i32**> | The prompt id filter | [optional]
 **prompt_type** | Option<**String**> | Comma-separated prompt types | [optional]

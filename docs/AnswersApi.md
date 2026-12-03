@@ -43,7 +43,7 @@ Name | Type | Description  | Required | Notes
 
 ## list_answers
 
-> models::AnswersResponse list_answers(project_id, model, collection_id, country_code, language_code, prompt, prompt_type, brand_kind, mention_filter, citation_filter, competitors, from, to, page, per_page, query, no_result)
+> models::AnswersResponse list_answers(project_id, model, collection_id, country_code, location_id, language_code, prompt, prompt_type, brand_kind, mention_filter, citation_filter, competitors, from, to, page, per_page, query, no_result)
 List AI responses
 
 Successful prompt-execution responses with truncated content (max 10,000 chars). Pass `query` for case-insensitive full-text search inside response texts: `total` becomes the exact count of matching responses and each item returns `snippet` + `match_count` instead of `response`/`response_truncated`.
@@ -57,6 +57,7 @@ Name | Type | Description  | Required | Notes
 **model** | Option<**String**> | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. |  |
 **collection_id** | Option<**String**> | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. |  |
 **country_code** | Option<**String**> | One ISO country code or a comma-separated list (e.g. US,GB,DE) |  |
+**location_id** | Option<**String**> | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. |  |
 **language_code** | Option<**String**> | One ISO language code or a comma-separated list (e.g. en,es,de) |  |
 **prompt** | Option<**u32**> | Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. |  |
 **prompt_type** | Option<**String**> | One prompt type or a comma-separated list: informational, navigational, commercial, transactional |  |

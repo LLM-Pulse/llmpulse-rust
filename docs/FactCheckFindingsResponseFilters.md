@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**fact_sheet_id** | Option<**i32**> |  | [optional]
 **status** | Option<**String**> |  | [optional]
 **model** | Option<**String**> |  | [optional]
 **fixed** | Option<**bool**> |  | [optional]

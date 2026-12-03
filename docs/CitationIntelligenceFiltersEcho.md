@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **prompt** | Option<**i32**> | The prompt id filter | [optional]
 **brand_kind** | Option<**String**> |  | [optional]
 **country_code** | Option<**String**> |  | [optional]
+**location_id** | Option<**String**> |  | [optional]
 **language_code** | Option<**String**> |  | [optional]
 **from** | Option<**String**> | As given | [optional]
 **to** | Option<**String**> | As given | [optional]

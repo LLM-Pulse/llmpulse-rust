@@ -6,12 +6,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **project_id** | **i32** |  | 
 **enabled** | **bool** | Fact Check is on for the project. When false every count is zero. | 
+**fact_sheet** | Option<[**models::FactCheckSheetRef**](FactCheckSheetRef.md)> |  | [optional]
 **from** | **chrono::NaiveDate** |  | 
 **to** | **chrono::NaiveDate** |  | 
 **model** | Option<**String**> | The AI model the counts are narrowed to, or null for all | [optional]
-**facts_status** | Option<**String**> | The read of the brand's site: idle before the first read, building while it runs, ready once read, failed when the last read failed; null while Fact Check is off | [optional]
+**facts_status** | Option<**String**> | The read of the brand's site: idle before the first read, building while it runs, ready once read, failed when the last read failed; null while Fact Check is off and for a fact sheet | [optional]
 **facts_refreshed_at** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  | [optional]
-**first_results_at** | Option<**chrono::DateTime<chrono::FixedOffset>**> | When the first check finished. Null until then. | [optional]
+**first_results_at** | Option<**chrono::DateTime<chrono::FixedOffset>**> | When the first check against the website finished. Null until then, and for a fact sheet. | [optional]
 **first_check** | Option<[**models::FactCheckSummaryResponseFirstCheck**](FactCheckSummaryResponseFirstCheck.md)> |  | [optional]
 **answers_checked** | **i32** | Answers checked in the window | 
 **answers_with_error** | Option<**i32**> | Checked answers holding at least one confirmed error | [optional]

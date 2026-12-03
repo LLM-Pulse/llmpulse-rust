@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 ## get_ai_model_insights_summary
 
-> models::AiModelInsightsSummaryResponse get_ai_model_insights_summary(project_id, range, from, to, granularity, collection_id, country_code, language_code, prompt_type, brand_kind, competitors)
+> models::AiModelInsightsSummaryResponse get_ai_model_insights_summary(project_id, range, from, to, granularity, collection_id, country_code, location_id, language_code, prompt_type, brand_kind, competitors)
 AI Model Insights summary
 
 Per-model mentions, citations, brand net sentiment with raw counts, weighted visibility totals/shares, plus actor matrices. All actor entries use the standard shape `{ type, id, competitor_id, name, domain }` with bare (scheme-less) domains. Rows cover the AI models the account has enabled or that answered in the window. A share, net sentiment or market share value with nothing behind it is null; counts, totals and weighted visibility scores stay 0. The sentiment sections (brand_net_sentiment_by_model and sentiment_market_share) need the Growth plan or above: below it they are left out and listed in `plan_required_fields`, which is always present and empty when nothing is left out.
@@ -30,6 +30,7 @@ Name | Type | Description  | Required | Notes
 **granularity** | Option<**String**> |  |  |
 **collection_id** | Option<**String**> | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. |  |
 **country_code** | Option<**String**> | One ISO country code or a comma-separated list (e.g. US,GB,DE) |  |
+**location_id** | Option<**String**> | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. |  |
 **language_code** | Option<**String**> | One ISO language code or a comma-separated list (e.g. en,es,de) |  |
 **prompt_type** | Option<**String**> | One prompt type or a comma-separated list: informational, navigational, commercial, transactional |  |
 **brand_kind** | Option<**String**> | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. |  |
@@ -53,7 +54,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_ai_model_position_distribution
 
-> models::AiModelPositionDistributionResponse get_ai_model_position_distribution(project_id, range, from, to, granularity, collection_id, country_code, language_code, prompt_type, brand_kind, model, brand1, brand2)
+> models::AiModelPositionDistributionResponse get_ai_model_position_distribution(project_id, range, from, to, granularity, collection_id, country_code, location_id, language_code, prompt_type, brand_kind, model, brand1, brand2)
 Position distribution comparison
 
 ### Parameters
@@ -68,6 +69,7 @@ Name | Type | Description  | Required | Notes
 **granularity** | Option<**String**> |  |  |
 **collection_id** | Option<**String**> | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. |  |
 **country_code** | Option<**String**> | One ISO country code or a comma-separated list (e.g. US,GB,DE) |  |
+**location_id** | Option<**String**> | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. |  |
 **language_code** | Option<**String**> | One ISO language code or a comma-separated list (e.g. en,es,de) |  |
 **prompt_type** | Option<**String**> | One prompt type or a comma-separated list: informational, navigational, commercial, transactional |  |
 **brand_kind** | Option<**String**> | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. |  |
@@ -93,7 +95,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_ai_overview_results
 
-> models::AiOverviewResultsResponse get_ai_overview_results(project_id, range, from, to, granularity, collection_id, country_code, language_code, prompt_type, brand_kind, page, per_page)
+> models::AiOverviewResultsResponse get_ai_overview_results(project_id, range, from, to, granularity, collection_id, country_code, location_id, language_code, prompt_type, brand_kind, page, per_page)
 Google AI Overview result availability
 
 ### Parameters
@@ -108,6 +110,7 @@ Name | Type | Description  | Required | Notes
 **granularity** | Option<**String**> |  |  |
 **collection_id** | Option<**String**> | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. |  |
 **country_code** | Option<**String**> | One ISO country code or a comma-separated list (e.g. US,GB,DE) |  |
+**location_id** | Option<**String**> | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. |  |
 **language_code** | Option<**String**> | One ISO language code or a comma-separated list (e.g. en,es,de) |  |
 **prompt_type** | Option<**String**> | One prompt type or a comma-separated list: informational, navigational, commercial, transactional |  |
 **brand_kind** | Option<**String**> | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. |  |
@@ -132,7 +135,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_declined_answers
 
-> models::AiModelDeclinedAnswersResponse get_declined_answers(project_id, range, from, to, model, collection_id, country_code, language_code, prompt_type, brand_kind, page, per_page)
+> models::AiModelDeclinedAnswersResponse get_declined_answers(project_id, range, from, to, model, collection_id, country_code, location_id, language_code, prompt_type, brand_kind, page, per_page)
 Declined answers (decline rate)
 
 The Declined answers tab of AI Model Insights. A model declines a prompt for its own safety filters (safety_filter) or because it refuses the topic itself, such as tobacco, gambling or alcohol (topic_refusal); today only Gemini declines. A declined answer counts as no answer and never lowers visibility. The chart has one point per tracking period at the account's cadence that holds an answer of the model, and the window starts at the tracking period holding its first day.
@@ -149,6 +152,7 @@ Name | Type | Description  | Required | Notes
 **model** | Option<**String**> | The model whose declines to read, whether or not it is enabled for the API key's user. Default: gemini. Any other model returns 422 ERR_INVALID_PARAM (invalid model). |  |
 **collection_id** | Option<**String**> | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. |  |
 **country_code** | Option<**String**> | One ISO country code or a comma-separated list (e.g. US,GB,DE) |  |
+**location_id** | Option<**String**> | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. |  |
 **language_code** | Option<**String**> | One ISO language code or a comma-separated list (e.g. en,es,de) |  |
 **prompt_type** | Option<**String**> | One prompt type or a comma-separated list: informational, navigational, commercial, transactional |  |
 **brand_kind** | Option<**String**> | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. |  |
