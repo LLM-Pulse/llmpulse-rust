@@ -121,6 +121,7 @@ pub mod bing_webmaster_tools_api;
 pub mod collections_tags_api;
 pub mod competitors_api;
 pub mod custom_reports_api;
+pub mod fact_check_api;
 pub mod geo_audits_api;
 pub mod geo_writer_api;
 pub mod health_api;
