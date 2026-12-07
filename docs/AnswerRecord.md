@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **location_id** | Option<**i32**> | Saved tracking location ID of this answer's prompt, or null for country-level prompts | [optional]
 **location_label** | Option<**String**> | Saved tracking location label of this answer's prompt, or null for country-level prompts | [optional]
 **location_kind** | Option<**String**> | Saved tracking location kind (city, neighborhood or point), or null for country-level prompts | [optional]
-**model** | **Model** |  (enum: chatgpt, perplexity, ai_mode, ai_overview, gemini, copilot, amazon_rufus, claude, grok, deepseek, naver_ai, baidu_ai, meta_ai, naver_ai_tab, qwen, doubao, bing_ai_mode, bing_ai_overview) | 
+**model** | **Model** |  (enum: chatgpt, perplexity, ai_mode, ai_overview, gemini, copilot, amazon_rufus, claude, grok, deepseek, naver_ai, baidu_ai, meta_ai, naver_ai_tab, qwen, doubao, bing_ai_mode, bing_ai_overview, baidu_wenxin) | 
 **executed_at** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  | 
 **duration_ms** | Option<**f64**> | Milliseconds our pipeline spent processing the collected answer, rounded to one decimal place | 
 **no_result** | **bool** | True for a sentinel non-answer (no answer could be collected after all retries, or the model declined to answer, today only Gemini); excluded from platform metrics | 

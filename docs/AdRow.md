@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **avg_position** | Option<**f64**> | Average position, 1 is the best slot; null when no placement has one (view=advertisers) | [optional]
 **best_position** | Option<**i32**> | Best position, 1 is the best slot (view=advertisers) | [optional]
 **id** | Option<**i32**> | The placement (view=ads) | [optional]
-**model** | Option<**Model**> |  (enum: chatgpt, perplexity, ai_mode, ai_overview, gemini, copilot, amazon_rufus, claude, grok, deepseek, naver_ai, baidu_ai, meta_ai, naver_ai_tab, qwen, doubao, bing_ai_mode, bing_ai_overview) | [optional]
+**model** | Option<**Model**> |  (enum: chatgpt, perplexity, ai_mode, ai_overview, gemini, copilot, amazon_rufus, claude, grok, deepseek, naver_ai, baidu_ai, meta_ai, naver_ai_tab, qwen, doubao, bing_ai_mode, bing_ai_overview, baidu_wenxin) | [optional]
 **title** | Option<**String**> |  | [optional]
 **snippet** | Option<**String**> |  | [optional]
 **url** | Option<**String**> |  | [optional]
