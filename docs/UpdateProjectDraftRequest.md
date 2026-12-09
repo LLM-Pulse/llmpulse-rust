@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **tiktok_profile_url** | Option<**String**> |  | [optional]
 **app_store_url** | Option<**String**> |  | [optional]
 **google_play_url** | Option<**String**> |  | [optional]
+**owned_media** | Option<[**models::UpdateProjectDraftRequestOwnedMedia**](UpdateProjectDraftRequestOwnedMedia.md)> |  | [optional]
 **suggest** | Option<**bool**> |  | [optional][default to true]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

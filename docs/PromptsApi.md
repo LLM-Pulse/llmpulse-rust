@@ -10,7 +10,6 @@ Method | HTTP request | Description
 [**delete_prompt**](PromptsApi.md#delete_prompt) | **DELETE** /prompts/{id} | Delete a prompt
 [**get_prompt_generation**](PromptsApi.md#get_prompt_generation) | **GET** /prompt_generations/{id} | Get a prompt generation run
 [**import_prompts**](PromptsApi.md#import_prompts) | **POST** /prompts/import | Import prompts
-[**import_prompts_file**](PromptsApi.md#import_prompts_file) | **POST** /prompts/import_file | Import prompts from a file
 [**list_prompt_executions**](PromptsApi.md#list_prompt_executions) | **GET** /dimensions/prompt_executions | List prompt executions
 [**list_prompts**](PromptsApi.md#list_prompts) | **GET** /dimensions/prompts | List prompts
 [**list_query_fan_outs**](PromptsApi.md#list_query_fan_outs) | **GET** /dimensions/query_fan_outs | List query fan-out
@@ -197,37 +196,6 @@ Name | Type | Description  | Required | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-
-## import_prompts_file
-
-> models::PromptsImportFileResponse import_prompts_file(project_id, file)
-Import prompts from a file
-
-Not available yet: until file imports are enabled, the call returns ERR_INTEGRATION_UNAVAILABLE (403). The app's CSV import with the file itself: a multipart/form-data body with project_id and the file as a part named file, a CSV or an .xlsx workbook (its first sheet) of up to 5 MB and 10,000 rows. The file is recognized by its bytes, never by its name or declared type, and formulas are never evaluated: a cell gives the value its spreadsheet saved. The columns are those of the app's import: prompt, then optional country, language and tags (separated by | or ,), under a header row or in that order; country and language take codes or names and default to the project's. Duplicates are skipped and existing prompts still get the row's tags. As in the app, the prompt limits count only the new prompts: when they would exceed the project or the plan, the call returns ERR_LIMIT_REACHED and imports nothing, so a full account can still tag the prompts it holds. A file that cannot be read returns ERR_INVALID_PARAM with error.meta.reason file_missing, file_empty or file_too_large, or a message naming the problem; rows that cannot be imported come back in row_errors, among them a row that would add a new prompt over 2,000 bytes. The MCP tool import_prompts_file takes the same file through the MCP files extension, so its rows never pass through the conversation. `tracked`, `warning` and `first_runs_wait_until` read as on POST /prompts/import. Requires a `read_write` scope API key and, for team members, create access to Prompts.
-
-### Parameters
-
-
-Name | Type | Description  | Required | Notes
-------------- | ------------- | ------------- | ------------- | -------------
-**project_id** | **i32** |  | [required] |
-**file** | **std::path::PathBuf** | A CSV or .xlsx file (its first sheet is read) of up to 5 MB and 10,000 rows, with the columns of the app's CSV import | [required] |
-
-### Return type
-
-[**models::PromptsImportFileResponse**](PromptsImportFileResponse.md)
-
-### Authorization
-
-[BearerAuth](../README.md#BearerAuth)
-
-### HTTP request headers
-
-- **Content-Type**: multipart/form-data
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

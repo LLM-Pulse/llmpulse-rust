@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **prompt_execution_id** | **i32** | Same as answer_id | 
 **prompt_id** | **i32** |  | 
 **prompt_text** | **String** |  | 
-**model** | **Model** |  (enum: chatgpt, perplexity, ai_mode, ai_overview, gemini, copilot, amazon_rufus, claude, grok, deepseek, naver_ai, baidu_ai, meta_ai, naver_ai_tab, qwen, doubao, bing_ai_mode, bing_ai_overview, baidu_wenxin) | 
+**model** | **Model** |  (enum: chatgpt, perplexity, ai_mode, ai_overview, gemini, copilot, amazon_rufus, claude, grok, deepseek, naver_ai, baidu_ai, meta_ai, naver_ai_tab, qwen, doubao, bing_ai_mode, bing_ai_overview, baidu_wenxin, walmart_sparky) | 
 **executed_at** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  | 
 **citation_position** | **i32** | Rank of the citation in the answer; 0 for a background source reference | 
 **url** | **String** | Normalized cited URL | 

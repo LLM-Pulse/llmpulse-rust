@@ -358,7 +358,6 @@ docs/PromptsApi.md
 docs/PromptsCreateRequest.md
 docs/PromptsCreateResponse.md
 docs/PromptsCreateResponseDataInner.md
-docs/PromptsImportFileResponse.md
 docs/PromptsImportRequest.md
 docs/PromptsImportRequestRowsInner.md
 docs/PromptsImportResponse.md
@@ -496,6 +495,7 @@ docs/UpdateCollectionRequest.md
 docs/UpdateCompetitorRequest.md
 docs/UpdateOwnedMediaProfilesRequest.md
 docs/UpdateProjectDraftRequest.md
+docs/UpdateProjectDraftRequestOwnedMedia.md
 docs/UpdateProjectRequest.md
 docs/UpdatePromptRequest.md
 docs/UpdateRecommendationItemRequest.md
@@ -893,7 +893,6 @@ src/models/prompt_tags_remove_response.rs
 src/models/prompts_create_request.rs
 src/models/prompts_create_response.rs
 src/models/prompts_create_response_data_inner.rs
-src/models/prompts_import_file_response.rs
 src/models/prompts_import_request.rs
 src/models/prompts_import_request_rows_inner.rs
 src/models/prompts_import_response.rs
@@ -1022,6 +1021,7 @@ src/models/update_collection_request.rs
 src/models/update_competitor_request.rs
 src/models/update_owned_media_profiles_request.rs
 src/models/update_project_draft_request.rs
+src/models/update_project_draft_request_owned_media.rs
 src/models/update_project_request.rs
 src/models/update_prompt_request.rs
 src/models/update_recommendation_item_request.rs

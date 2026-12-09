@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **appearances** | **i32** |  | 
 **is_client** | Option<**bool**> | Whether the product is identified as your brand's own (view=products) | [optional]
 **best_rank** | Option<**i32**> | Best rank the product got in a card list (view=products) | [optional]
-**models** | Option<**Vec<Models>**> | Models that showed the product (view=products) (enum: chatgpt, perplexity, ai_mode, ai_overview, gemini, copilot, amazon_rufus, claude, grok, deepseek, naver_ai, baidu_ai, meta_ai, naver_ai_tab, qwen, doubao, bing_ai_mode, bing_ai_overview, baidu_wenxin) | [optional]
+**models** | Option<**Vec<Models>**> | Models that showed the product (view=products) (enum: chatgpt, perplexity, ai_mode, ai_overview, gemini, copilot, amazon_rufus, claude, grok, deepseek, naver_ai, baidu_ai, meta_ai, naver_ai_tab, qwen, doubao, bing_ai_mode, bing_ai_overview, baidu_wenxin, walmart_sparky) | [optional]
 **last_seen_at** | Option<**chrono::DateTime<chrono::FixedOffset>**> | The latest answer that showed the product (view=products) | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
