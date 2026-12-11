@@ -128,6 +128,7 @@ pub mod health_api;
 pub mod locations_api;
 pub mod mentions_citations_api;
 pub mod metrics_api;
+pub mod on_demand_api_api;
 pub mod owned_media_communities_api;
 pub mod projects_api;
 pub mod prompts_api;

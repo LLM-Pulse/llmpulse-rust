@@ -164,6 +164,10 @@ docs/CreateApiKey201Response.md
 docs/CreateApiKeyRequest.md
 docs/CreateCollectionRequest.md
 docs/CreateCompetitorRequest.md
+docs/CreateOnDemandBatchRequest.md
+docs/CreateOnDemandBatchRequestBrand.md
+docs/CreateOnDemandBatchRequestCompetitorsInner.md
+docs/CreateOnDemandBatchRequestLocation.md
 docs/CreateProjectDraftRequest.md
 docs/CreateReputationReportRequest.md
 docs/CreateTeamInvitation201Response.md
@@ -236,6 +240,10 @@ docs/GetAccount200Response.md
 docs/GetAccount200ResponseLimits.md
 docs/GetAccount200ResponseRateLimits.md
 docs/GetAccount200ResponseSubscription.md
+docs/GetOnDemandBatch200Response.md
+docs/GetOnDemandBatchResults200Response.md
+docs/GetOnDemandCredits200Response.md
+docs/GetOnDemandCredits200ResponseModelsInner.md
 docs/HealthApi.md
 docs/IntelligenceTask.md
 docs/IntelligenceTaskCreateRequest.md
@@ -248,6 +256,7 @@ docs/IntelligenceTasksResponse.md
 docs/LaunchRecommendationsRequest.md
 docs/ListApiKeys200Response.md
 docs/ListCompetitors200Response.md
+docs/ListOnDemandBatches200Response.md
 docs/ListProjects200Response.md
 docs/ListTeamInvitations200Response.md
 docs/ListTeamMembers200Response.md
@@ -279,6 +288,10 @@ docs/MentionsResponse.md
 docs/MetricsApi.md
 docs/MetricsFiltersEcho.md
 docs/ModelsResponse.md
+docs/OnDemandApiApi.md
+docs/OnDemandBatch.md
+docs/OnDemandBatchCreated.md
+docs/OnDemandItem.md
 docs/OwnedMediaAgeBucketShare.md
 docs/OwnedMediaCitedItem.md
 docs/OwnedMediaCitedItemStats.md
@@ -562,6 +575,7 @@ src/apis/locations_api.rs
 src/apis/mentions_citations_api.rs
 src/apis/metrics_api.rs
 src/apis/mod.rs
+src/apis/on_demand_api_api.rs
 src/apis/owned_media_communities_api.rs
 src/apis/projects_api.rs
 src/apis/prompts_api.rs
@@ -728,6 +742,10 @@ src/models/create_api_key_201_response.rs
 src/models/create_api_key_request.rs
 src/models/create_collection_request.rs
 src/models/create_competitor_request.rs
+src/models/create_on_demand_batch_request.rs
+src/models/create_on_demand_batch_request_brand.rs
+src/models/create_on_demand_batch_request_competitors_inner.rs
+src/models/create_on_demand_batch_request_location.rs
 src/models/create_project_draft_request.rs
 src/models/create_reputation_report_request.rs
 src/models/create_team_invitation_201_response.rs
@@ -796,6 +814,10 @@ src/models/get_account_200_response.rs
 src/models/get_account_200_response_limits.rs
 src/models/get_account_200_response_rate_limits.rs
 src/models/get_account_200_response_subscription.rs
+src/models/get_on_demand_batch_200_response.rs
+src/models/get_on_demand_batch_results_200_response.rs
+src/models/get_on_demand_credits_200_response.rs
+src/models/get_on_demand_credits_200_response_models_inner.rs
 src/models/intelligence_task.rs
 src/models/intelligence_task_create_request.rs
 src/models/intelligence_task_product.rs
@@ -807,6 +829,7 @@ src/models/intelligence_tasks_response.rs
 src/models/launch_recommendations_request.rs
 src/models/list_api_keys_200_response.rs
 src/models/list_competitors_200_response.rs
+src/models/list_on_demand_batches_200_response.rs
 src/models/list_projects_200_response.rs
 src/models/list_team_invitations_200_response.rs
 src/models/list_team_members_200_response.rs
@@ -836,6 +859,9 @@ src/models/mentions_response.rs
 src/models/metrics_filters_echo.rs
 src/models/mod.rs
 src/models/models_response.rs
+src/models/on_demand_batch.rs
+src/models/on_demand_batch_created.rs
+src/models/on_demand_item.rs
 src/models/owned_media_age_bucket_share.rs
 src/models/owned_media_cited_item.rs
 src/models/owned_media_cited_item_stats.rs
