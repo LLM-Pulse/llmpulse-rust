@@ -152,6 +152,7 @@ docs/CollectionUpdateResponse.md
 docs/CollectionUpdateResponseCollection.md
 docs/CollectionsResponse.md
 docs/CollectionsTagsApi.md
+docs/CompareSiteCrawls200Response.md
 docs/Competitor.md
 docs/CompetitorCitationRecord.md
 docs/CompetitorCitationsResponse.md
@@ -167,6 +168,8 @@ docs/CompetitorSuggestionsResponse.md
 docs/CompetitorUpdateResponse.md
 docs/CompetitorUpdateResponseCompetitor.md
 docs/CompetitorsApi.md
+docs/ControlSiteCrawl200Response.md
+docs/ControlSiteCrawlRequest.md
 docs/CreateAnnotationRequest.md
 docs/CreateApiKey201Response.md
 docs/CreateApiKeyRequest.md
@@ -178,6 +181,10 @@ docs/CreateOnDemandBatchRequestCompetitorsInner.md
 docs/CreateOnDemandBatchRequestLocation.md
 docs/CreateProjectDraftRequest.md
 docs/CreateReputationReportRequest.md
+docs/CreateSiteCrawlExport201Response.md
+docs/CreateSiteCrawlExportRequest.md
+docs/CreateSiteCrawlExtraction201Response.md
+docs/CreateSiteCrawlExtractionRequest.md
 docs/CreateTeamInvitation201Response.md
 docs/CreateTeamInvitationRequest.md
 docs/CreateTechnicalGeoReportsRequest.md
@@ -194,6 +201,7 @@ docs/CustomReportWidget.md
 docs/CustomReportWidgetRef.md
 docs/CustomReportsApi.md
 docs/CustomReportsResponse.md
+docs/DeleteSiteCrawlExtraction200Response.md
 docs/DeleteWebhook200Response.md
 docs/FactCheckApi.md
 docs/FactCheckFact.md
@@ -252,7 +260,16 @@ docs/GetOnDemandBatch200Response.md
 docs/GetOnDemandBatchResults200Response.md
 docs/GetOnDemandCredits200Response.md
 docs/GetOnDemandCredits200ResponseModelsInner.md
+docs/GetSiteCrawl200Response.md
+docs/GetSiteCrawlInlinks200Response.md
+docs/GetSiteCrawlIssues200Response.md
+docs/GetSiteCrawlLiveTelemetry200Response.md
+docs/GetSiteCrawlLogsJoin200Response.md
+docs/GetSiteCrawlPageContent200Response.md
+docs/GetSiteCrawlSegments200Response.md
+docs/GetSiteCrawlStructure200Response.md
 docs/HealthApi.md
+docs/InspectSiteCrawlUrl200Response.md
 docs/IntelligenceTask.md
 docs/IntelligenceTaskCreateRequest.md
 docs/IntelligenceTaskProduct.md
@@ -266,6 +283,8 @@ docs/ListApiKeys200Response.md
 docs/ListCompetitors200Response.md
 docs/ListOnDemandBatches200Response.md
 docs/ListProjects200Response.md
+docs/ListSiteCrawlExtractions200Response.md
+docs/ListSiteCrawls200Response.md
 docs/ListTeamInvitations200Response.md
 docs/ListTeamMembers200Response.md
 docs/ListWebhooks200Response.md
@@ -387,6 +406,8 @@ docs/PromptsResponse.md
 docs/QueryFanOutRow.md
 docs/QueryFanOutsResponse.md
 docs/QuerySearchConsoleRequest.md
+docs/QuerySiteCrawlUrls200Response.md
+docs/QuerySiteCrawlUrlsRequest.md
 docs/QueryWebAnalyticsRequest.md
 docs/RecommendationDetailResponse.md
 docs/RecommendationDetailResponseItemCounts.md
@@ -413,6 +434,7 @@ docs/ReputationReportsResponse.md
 docs/ReputationStudiesApi.md
 docs/RevokeApiKey200Response.md
 docs/RevokeTeamInvitation200Response.md
+docs/RunSiteCrawlExtractions200Response.md
 docs/SampleWebhookPayloads200Response.md
 docs/SampleWebhookPayloads200ResponseDataInner.md
 docs/SearchConsoleAiComparisonPageRow.md
@@ -477,6 +499,7 @@ docs/ShoppingAdsApi.md
 docs/ShoppingResponse.md
 docs/ShoppingRow.md
 docs/ShoppingTotals.md
+docs/SiteCrawlerApi.md
 docs/SourceRecord.md
 docs/SourcesCitationIntelligenceApi.md
 docs/SourcesResponse.md
@@ -487,6 +510,9 @@ docs/SovResponseOthersInner.md
 docs/SovResponseOverTimeInner.md
 docs/SovResponsePeriodsInner.md
 docs/SovResponseSample.md
+docs/StartSiteCrawl200Response.md
+docs/StartSiteCrawl201Response.md
+docs/StartSiteCrawlRequest.md
 docs/StoreConnectionResponse.md
 docs/StoreConnectionResponseAccount.md
 docs/StoreConnectionResponseCandidatesInner.md
@@ -606,6 +632,7 @@ src/apis/reputation_studies_api.rs
 src/apis/search_console_api.rs
 src/apis/sentiments_api.rs
 src/apis/shopping_ads_api.rs
+src/apis/site_crawler_api.rs
 src/apis/sources_citation_intelligence_api.rs
 src/apis/store_integrations_api.rs
 src/apis/team_api.rs
@@ -753,6 +780,7 @@ src/models/collection_delete_response.rs
 src/models/collection_update_response.rs
 src/models/collection_update_response_collection.rs
 src/models/collections_response.rs
+src/models/compare_site_crawls_200_response.rs
 src/models/competitor.rs
 src/models/competitor_citation_record.rs
 src/models/competitor_citations_response.rs
@@ -767,6 +795,8 @@ src/models/competitor_suggestion.rs
 src/models/competitor_suggestions_response.rs
 src/models/competitor_update_response.rs
 src/models/competitor_update_response_competitor.rs
+src/models/control_site_crawl_200_response.rs
+src/models/control_site_crawl_request.rs
 src/models/create_annotation_request.rs
 src/models/create_api_key_201_response.rs
 src/models/create_api_key_request.rs
@@ -778,6 +808,10 @@ src/models/create_on_demand_batch_request_competitors_inner.rs
 src/models/create_on_demand_batch_request_location.rs
 src/models/create_project_draft_request.rs
 src/models/create_reputation_report_request.rs
+src/models/create_site_crawl_export_201_response.rs
+src/models/create_site_crawl_export_request.rs
+src/models/create_site_crawl_extraction_201_response.rs
+src/models/create_site_crawl_extraction_request.rs
 src/models/create_team_invitation_201_response.rs
 src/models/create_team_invitation_request.rs
 src/models/create_technical_geo_reports_request.rs
@@ -793,6 +827,7 @@ src/models/custom_report_summary.rs
 src/models/custom_report_widget.rs
 src/models/custom_report_widget_ref.rs
 src/models/custom_reports_response.rs
+src/models/delete_site_crawl_extraction_200_response.rs
 src/models/delete_webhook_200_response.rs
 src/models/fact_check_fact.rs
 src/models/fact_check_facts_response.rs
@@ -848,6 +883,15 @@ src/models/get_on_demand_batch_200_response.rs
 src/models/get_on_demand_batch_results_200_response.rs
 src/models/get_on_demand_credits_200_response.rs
 src/models/get_on_demand_credits_200_response_models_inner.rs
+src/models/get_site_crawl_200_response.rs
+src/models/get_site_crawl_inlinks_200_response.rs
+src/models/get_site_crawl_issues_200_response.rs
+src/models/get_site_crawl_live_telemetry_200_response.rs
+src/models/get_site_crawl_logs_join_200_response.rs
+src/models/get_site_crawl_page_content_200_response.rs
+src/models/get_site_crawl_segments_200_response.rs
+src/models/get_site_crawl_structure_200_response.rs
+src/models/inspect_site_crawl_url_200_response.rs
 src/models/intelligence_task.rs
 src/models/intelligence_task_create_request.rs
 src/models/intelligence_task_product.rs
@@ -861,6 +905,8 @@ src/models/list_api_keys_200_response.rs
 src/models/list_competitors_200_response.rs
 src/models/list_on_demand_batches_200_response.rs
 src/models/list_projects_200_response.rs
+src/models/list_site_crawl_extractions_200_response.rs
+src/models/list_site_crawls_200_response.rs
 src/models/list_team_invitations_200_response.rs
 src/models/list_team_members_200_response.rs
 src/models/list_webhooks_200_response.rs
@@ -976,6 +1022,8 @@ src/models/prompts_response.rs
 src/models/query_fan_out_row.rs
 src/models/query_fan_outs_response.rs
 src/models/query_search_console_request.rs
+src/models/query_site_crawl_urls_200_response.rs
+src/models/query_site_crawl_urls_request.rs
 src/models/query_web_analytics_request.rs
 src/models/recommendation_detail_response.rs
 src/models/recommendation_detail_response_item_counts.rs
@@ -1000,6 +1048,7 @@ src/models/reputation_report_summary.rs
 src/models/reputation_reports_response.rs
 src/models/revoke_api_key_200_response.rs
 src/models/revoke_team_invitation_200_response.rs
+src/models/run_site_crawl_extractions_200_response.rs
 src/models/sample_webhook_payloads_200_response.rs
 src/models/sample_webhook_payloads_200_response_data_inner.rs
 src/models/search_console_ai_comparison_page_row.rs
@@ -1070,6 +1119,9 @@ src/models/sov_response_others_inner.rs
 src/models/sov_response_over_time_inner.rs
 src/models/sov_response_periods_inner.rs
 src/models/sov_response_sample.rs
+src/models/start_site_crawl_200_response.rs
+src/models/start_site_crawl_201_response.rs
+src/models/start_site_crawl_request.rs
 src/models/store_connection_response.rs
 src/models/store_connection_response_account.rs
 src/models/store_connection_response_candidates_inner.rs

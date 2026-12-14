@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **url** | Option<**String**> |  | [optional]
-**handle** | Option<**String**> | The handle, page id, store app id, subreddit or username | [optional]
+**handle** | Option<**String**> | The handle, page id, store app id, subreddit or username. A LinkedIn personal profile is in/<slug>, the key list_owned_media_citing_prompts takes | [optional]
 **kind** | Option<**Kind**> |  (enum: profile, app, subreddit, username) | [optional]
 **main** | Option<**bool**> | True for the main profile of its platform (or store), false for an extra one | [optional]
 **store** | Option<**String**> | google_play or app_store for an app; null elsewhere | [optional]

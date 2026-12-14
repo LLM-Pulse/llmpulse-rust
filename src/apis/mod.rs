@@ -137,6 +137,7 @@ pub mod reputation_studies_api;
 pub mod search_console_api;
 pub mod sentiments_api;
 pub mod shopping_ads_api;
+pub mod site_crawler_api;
 pub mod sources_citation_intelligence_api;
 pub mod store_integrations_api;
 pub mod team_api;

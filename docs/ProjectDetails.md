@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **description** | Option<**String**> |  | [optional]
 **matching_names** | Option<**Vec<String>**> |  | [optional]
 **additional_owned_domains** | Option<**Vec<String>**> | Other domains the brand owns (at most 10, each a website's own domain covering its subdomains), whose citations count as owned like the project website. Empty when none | [optional]
+**owned_platform_paths** | Option<**Vec<String>**> | The brand's own accounts on platforms many companies share (at most 10, host and path in lowercase, such as github.com/acme or medium.com/@acme), as in Brand channels > Other platforms. Links on that host under that path count as owned like the project website; the rest of the platform does not. Empty when none | [optional]
 **industry** | Option<**serde_json::Value**> | Industry as stored: one key as a string (e.g. SAAS), or an array of key strings when the project was created with a list or the in-app multi-select. Deliberately untyped so generated clients decode either shape | [optional]
 **business_model** | Option<**String**> |  | [optional]
 **business_model_other** | Option<**String**> | Set only when business_model is OTHER | [optional]
