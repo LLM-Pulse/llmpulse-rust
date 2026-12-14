@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **output_language_code** | Option<**String**> | ISO 639-1 code an llms_txt report was requested in; null for an llms_txt report written in the website's own language and for every other type | 
 **status** | **String** | Depends on report_type. Every type ends completed or failed; ai_visibility can also end insufficient_data | 
 **result_available** | **bool** | Whether status is completed | 
-**overall_score** | Option<**f64**> | Null until the report completes, and always for llms_txt | 
+**overall_score** | Option<**f64**> | Null until the report completes, and always for llms_txt. For a robots_txt report whose file was found, the share of AI crawlers that can reach the site (0-100, two decimals): a crawler kept out of only some paths counts as reaching it, one closed site-wide (or all but a few paths) as blocked, the same score a robots.txt GEO audit run reports. A missing file scores 100, an unreadable one 0 | 
 **created_at** | **chrono::DateTime<chrono::FixedOffset>** |  | 
 **updated_at** | **chrono::DateTime<chrono::FixedOffset>** |  | 
 **result_data** | Option<**std::collections::HashMap<String, serde_json::Value>**> | The full result once the report has completed; null before that. Its shape depends on report_type; an llms_txt report returns its files as LlmsTxtTechnicalGeoReport describes | 
