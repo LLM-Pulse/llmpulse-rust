@@ -570,6 +570,7 @@ docs/UrlSegmentationPreviewResponse.md
 docs/UrlSegmentationPreviewSegment.md
 docs/UrlSegmentationRule.md
 docs/UrlSegmentationSampleUrl.md
+docs/UrlSegmentationSuggestedAddition.md
 docs/UrlSegmentationUpdateRequest.md
 docs/UrlSegmentationsListResponse.md
 docs/WebAnalyticsQueryResponse.md
@@ -1149,6 +1150,7 @@ src/models/url_segmentation_preview_response.rs
 src/models/url_segmentation_preview_segment.rs
 src/models/url_segmentation_rule.rs
 src/models/url_segmentation_sample_url.rs
+src/models/url_segmentation_suggested_addition.rs
 src/models/url_segmentation_update_request.rs
 src/models/url_segmentations_list_response.rs
 src/models/web_analytics_query_response.rs

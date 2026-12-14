@@ -1072,6 +1072,8 @@ pub mod url_segmentation_rule;
 pub use self::url_segmentation_rule::UrlSegmentationRule;
 pub mod url_segmentation_sample_url;
 pub use self::url_segmentation_sample_url::UrlSegmentationSampleUrl;
+pub mod url_segmentation_suggested_addition;
+pub use self::url_segmentation_suggested_addition::UrlSegmentationSuggestedAddition;
 pub mod url_segmentation_update_request;
 pub use self::url_segmentation_update_request::UrlSegmentationUpdateRequest;
 pub mod url_segmentations_list_response;

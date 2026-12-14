@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **dsl_source** | Option<**String**> |  | [optional]
 **segments** | Option<[**Vec<models::UrlSegmentationPreviewSegment>**](UrlSegmentationPreviewSegment.md)> |  | [optional]
 **unmatched_urls** | Option<[**Vec<models::UrlSegmentationSampleUrl>**](UrlSegmentationSampleUrl.md)> |  | [optional]
+**suggested_additions** | Option<[**Vec<models::UrlSegmentationSuggestedAddition>**](UrlSegmentationSuggestedAddition.md)> | Present when suggest_unmatched=true; validated additive AI rule suggestions covering unmatched URLs. | [optional]
 **request_id** | Option<**String**> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
