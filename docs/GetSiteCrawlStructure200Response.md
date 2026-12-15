@@ -9,6 +9,9 @@ Name | Type | Description | Notes
 **section** | **String** |  | 
 **summary** | Option<**serde_json::Value**> |  | [optional]
 **robots_diff** | Option<**serde_json::Value**> |  | [optional]
+**languages** | Option<**Vec<serde_json::Value>**> |  | [optional]
+**near_clusters** | Option<**Vec<serde_json::Value>**> |  | [optional]
+**sampled_items** | Option<**Vec<serde_json::Value>**> |  | [optional]
 **total** | **i32** |  | 
 **data** | **Vec<serde_json::Value>** |  | 
 **request_id** | **String** |  | 

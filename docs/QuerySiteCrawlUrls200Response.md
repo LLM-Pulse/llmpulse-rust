@@ -9,8 +9,8 @@ Name | Type | Description | Notes
 **total** | **i32** |  | 
 **limit** | Option<**i32**> |  | [optional]
 **offset** | Option<**i32**> |  | [optional]
-**query_ms** | Option<**i32**> |  | [optional]
-**compiled_filters** | Option<**Vec<serde_json::Value>**> |  | [optional]
+**query_ms** | Option<**f64**> |  | [optional]
+**compiled_filters** | Option<**Vec<String>**> |  | [optional]
 **data** | **Vec<serde_json::Value>** |  | 
 **request_id** | **String** |  | 
 

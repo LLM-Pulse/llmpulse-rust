@@ -14,6 +14,8 @@ Name | Type | Description | Notes
 **logs_by_bot** | Option<**Vec<serde_json::Value>**> |  | [optional]
 **ai_citations** | Option<**serde_json::Value**> |  | [optional]
 **has_html_archive** | Option<**bool**> |  | [optional]
+**js_parity** | Option<**serde_json::Value**> |  | [optional]
+**crux** | Option<**serde_json::Value**> |  | [optional]
 **request_id** | **String** |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -6,7 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **project_id** | **i32** |  | 
 **filter_groups** | Option<[**Vec<Vec<serde_json::Value>>**](Vec.md)> |  | [optional]
-**preset** | Option<**Preset**> |  (enum: ai_blocked, non_indexable, crawl_waste, orphans_in_logs, ai_cited, slow_pages, high_value_deep) | [optional]
+**preset** | Option<**Preset**> |  (enum: ai_blocked, ai_training_blocked, crawl_waste, non_indexable, indexable, js_parity_gaps, broken_4xx_5xx, redirect_chains, duplicate_titles, duplicate_content, thin_content, robots_blocked, slow_pages, orphans, orphans_in_logs, ai_cited, high_value_deep) | [optional]
+**issue_code** | Option<**String**> |  | [optional]
 **nl_query** | Option<**String**> |  | [optional]
 **search** | Option<**String**> |  | [optional]
 **dimension_id** | Option<**i32**> |  | [optional]

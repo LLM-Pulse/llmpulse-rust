@@ -458,7 +458,7 @@ Name | Type | Description  | Required | Notes
 
 ## get_site_crawl_structure
 
-> models::GetSiteCrawlStructure200Response get_site_crawl_structure(id, project_id, section, logs_days, limit, offset, output)
+> models::GetSiteCrawlStructure200Response get_site_crawl_structure(id, project_id, section, compare_run_id, logs_days, limit, offset, output)
 Get Site Crawler structure report
 
 Returns one structural diagnostics table selected via `section`. Supports `output=flat` and `output=csv`.
@@ -471,6 +471,7 @@ Name | Type | Description  | Required | Notes
 **id** | **String** |  | [required] |
 **project_id** | **i32** | Project ID | [required] |
 **section** | Option<**String**> |  |  |[default to robots]
+**compare_run_id** | Option<**String**> |  |  |
 **logs_days** | Option<**u32**> |  |  |[default to 30]
 **limit** | Option<**u32**> |  |  |[default to 50]
 **offset** | Option<**u32**> |  |  |[default to 0]

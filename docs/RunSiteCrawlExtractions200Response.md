@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **ok** | Option<**bool**> |  | [optional]
 **pages_scanned** | Option<**i32**> |  | [optional]
 **matches_extracted** | Option<**i32**> |  | [optional]
+**matches_by_slug** | Option<**serde_json::Value**> |  | [optional]
 **rows_written** | Option<**i32**> |  | [optional]
 **artifact_key** | Option<**String**> |  | [optional]
 **samples** | Option<**Vec<serde_json::Value>**> |  | [optional]
