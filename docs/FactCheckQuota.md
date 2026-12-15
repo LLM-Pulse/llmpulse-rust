@@ -1,11 +1,14 @@
-# FactCheckSeriesPoint
+# FactCheckQuota
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**date** | **chrono::NaiveDate** | First day of the tracking period | 
-**value** | **f64** | Percentage, 0 to 100 | 
+**used** | **i32** |  | 
+**limit** | Option<**i32**> |  | [optional]
+**remaining** | Option<**i32**> |  | [optional]
+**unlimited** | **bool** |  | 
+**resets_on** | **chrono::NaiveDate** |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

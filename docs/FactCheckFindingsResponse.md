@@ -5,9 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **project_id** | **i32** |  | 
-**enabled** | **bool** | Fact Check is on for the project. When false data is empty. | 
-**from** | Option<**chrono::NaiveDate**> |  | [optional]
-**to** | Option<**chrono::NaiveDate**> |  | [optional]
+**enabled** | **bool** |  | 
+**run_id** | Option<**i32**> |  | [optional]
 **filters** | Option<[**models::FactCheckFindingsResponseFilters**](FactCheckFindingsResponseFilters.md)> |  | [optional]
 **page** | Option<**i32**> |  | [optional]
 **per_page** | Option<**i32**> |  | [optional]
