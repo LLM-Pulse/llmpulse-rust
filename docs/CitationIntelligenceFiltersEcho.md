@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **key** | Option<**String**> | The group key, as matched | [optional]
 **query** | Option<**String**> |  | [optional]
 **source_type** | Option<**String**> |  | [optional]
+**inline_only** | Option<**bool**> |  | [optional]
 **sentiment** | Option<**String**> |  | [optional]
 **content_gap** | Option<**String**> |  | [optional]
 

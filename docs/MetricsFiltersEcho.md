@@ -19,6 +19,8 @@ Name | Type | Description | Notes
 **competitors** | Option<**Vec<i32>**> | Competitor ids from the competitors parameter; empty when it was not given | [optional]
 **include_project** | Option<**bool**> |  | [optional]
 **query** | Option<**String**> | Only present when a query filter was given | [optional]
+**source_type** | Option<**String**> | Only present when a source_type filter was given | [optional]
+**inline_only** | Option<**bool**> | Only present when inline_only=true was given | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

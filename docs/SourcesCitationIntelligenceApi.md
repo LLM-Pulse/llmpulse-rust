@@ -166,7 +166,7 @@ Name | Type | Description  | Required | Notes
 **brand_kind** | Option<**String**> | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. |  |
 **from** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  |  |
 **to** | Option<**chrono::DateTime<chrono::FixedOffset>**> | End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. |  |
-**source_type** | Option<**String**> |  |  |
+**source_type** | Option<**String**> | Filter by source ownership or classification list (background keeps position-0 unlinked sources only). |  |
 **sentiment** | Option<**String**> | Keeps the citations of answers with a negative brand sentiment. Needs the Growth plan or above: below it the filter answers 403 ERR_PLAN_REQUIRED. |  |
 **content_gap** | Option<**String**> | mentioned: the cited page mentions your brand. gap: it mentions a competitor but not your brand. Only pages with usable content whose mention analysis has completed for this project match. |  |
 **include_series** | Option<**bool**> | Adds citation_series. Without it the response is unchanged. |  |[default to false]
@@ -275,10 +275,10 @@ Name | Type | Description  | Required | Notes
 
 ## list_citation_groups
 
-> models::CitationGroupsResponse list_citation_groups(project_id, view, page, per_page, order, direction, model, collection_id, country_code, location_id, language_code, prompt, brand_kind, from, to, key, include_series, query, source_type, sentiment, content_gap)
+> models::CitationGroupsResponse list_citation_groups(project_id, view, page, per_page, order, direction, model, collection_id, country_code, location_id, language_code, prompt, brand_kind, from, to, key, include_series, query, source_type, inline_only, sentiment, content_gap)
 Grouped citation intelligence
 
-Grouped citation intelligence by url / domain / host with per-model breakdown, citation rate, and avg citation position. Counts and citation rate include visible citations and background source references. Average position ignores rows with position=0. Owned and competitor source matching honor the project's exact-subdomain setting. Filter vocabulary aligns with `source_type` returned by the API. Unavailable page content keeps the cited URL and citation metrics. Page metadata/content and unknown brand_mentioned/competitor_mentioned return null. content_gap_status is content_unavailable (or missing_page_cache) without usable content, and mentions_not_processed when the page has usable content but its mention analysis has not completed for this project. Mention fields (brand_mentioned, competitor_mentioned, brand_position, brands, mentions, content_gap_status) describe the analysis for the requesting project: a page not yet analyzed for it returns null (never false) brand_mentioned, competitor_mentioned and brand_position, empty brands and mentions arrays and page_cache.mentions_processed false. page_cache.mentions_processed is true exactly when brand_mentioned is not null. An analyzed page keeps its last result until a newer analysis replaces it. status_code shows a saved successful response or observed 404/410; other crawl failures and error_message are hidden. last_crawled_at dates the saved copy. Domain/host crawled_urls_count counts usable copies; brand_mentioned_urls_count and competitor_mentioned_urls_count count only URLs analyzed for the project and are null when none is. Pass key to read one group; brand_kind filters by the brand focus of the prompts, like the source page. citation_series (with include_series=true) holds the answers citing the URL, domain or host under the same filters: granularity (day, week or month, from the account tracking cadence, with weeks when a daily account spans more than 60 days, starting on Monday), total (equal to total_responses), by_model (answers per AI model, largest first, which can include enabled models outside the seven the model filter accepts) and data, one { date, value } point per period that holds a filtered answer, so a zero means answers ran and none cited it. Periods date each answer by the day it was created in Europe/Madrid time, the date from and to filter.
+Grouped citation intelligence by url / domain / host with per-model breakdown, citation rate, and avg citation position. Counts and citation rate include visible inline citations (position >= 1) and background source references (position 0, consulted without a visible inline link) unless inline_only=true. Average position ignores rows with position=0 and is null for background-only rows. Owned and competitor source matching honor the project's exact-subdomain setting. Filter vocabulary aligns with `source_type` returned by the API. Unavailable page content keeps the cited URL and citation metrics. Page metadata/content and unknown brand_mentioned/competitor_mentioned return null. content_gap_status is content_unavailable (or missing_page_cache) without usable content, and mentions_not_processed when the page has usable content but its mention analysis has not completed for this project. Mention fields (brand_mentioned, competitor_mentioned, brand_position, brands, mentions, content_gap_status) describe the analysis for the requesting project: a page not yet analyzed for it returns null (never false) brand_mentioned, competitor_mentioned and brand_position, empty brands and mentions arrays and page_cache.mentions_processed false. page_cache.mentions_processed is true exactly when brand_mentioned is not null. An analyzed page keeps its last result until a newer analysis replaces it. status_code shows a saved successful response or observed 404/410; other crawl failures and error_message are hidden. last_crawled_at dates the saved copy. Domain/host crawled_urls_count counts usable copies; brand_mentioned_urls_count and competitor_mentioned_urls_count count only URLs analyzed for the project and are null when none is. Pass key to read one group; brand_kind filters by the brand focus of the prompts, like the source page. citation_series (with include_series=true) holds the answers citing the URL, domain or host under the same filters: granularity (day, week or month, from the account tracking cadence, with weeks when a daily account spans more than 60 days, starting on Monday), total (equal to total_responses), by_model (answers per AI model, largest first, which can include enabled models outside the seven the model filter accepts) and data, one { date, value } point per period that holds a filtered answer, so a zero means answers ran and none cited it. Periods date each answer by the day it was created in Europe/Madrid time, the date from and to filter.
 
 ### Parameters
 
@@ -303,7 +303,8 @@ Name | Type | Description  | Required | Notes
 **key** | Option<**String**> | Return only this group of the chosen view: a domain (view=domain), a host (view=host) or a cited URL exactly as listed (view=url). Domains and hosts match case-insensitively, without www. A view=url key is one raw URL, so its variants (a tracking parameter, a trailing slash) stay separate rows; GET /citation_intelligence/urls/{url_sha256} merges them, as the app does. No match returns an empty list (total 0), not an error. |  |
 **include_series** | Option<**bool**> | Requires key, else 422 ERR_INVALID_PARAM. Adds citation_series to the group's row. |  |[default to false]
 **query** | Option<**String**> |  |  |
-**source_type** | Option<**String**> |  |  |
+**source_type** | Option<**String**> | Filter by source ownership or classification list (background keeps position-0 unlinked sources only). |  |
+**inline_only** | Option<**bool**> | When true, exclude background source references (position 0) and keep visible inline citations (position >= 1) only. |  |[default to false]
 **sentiment** | Option<**String**> | Keeps the citations of answers with a negative brand sentiment. Needs the Growth plan or above: below it the filter answers 403 ERR_PLAN_REQUIRED. |  |
 **content_gap** | Option<**String**> | mentioned: the cited page mentions your brand. gap: it mentions a competitor but not your brand. Only pages with usable content whose mention analysis has completed for this project match. |  |
 
@@ -327,6 +328,8 @@ Name | Type | Description  | Required | Notes
 
 > models::CitedUrlOccurrencesResponse list_cited_url_occurrences(project_id, url_sha256, location_id, page, per_page, sentiment)
 Cited URL occurrences
+
+Paginated occurrences of a cited URL across prompt executions. citation_position is 1-based for visible inline citations and 0 for background source references consulted without a visible inline link.
 
 ### Parameters
 
@@ -358,8 +361,10 @@ Name | Type | Description  | Required | Notes
 
 ## list_sources
 
-> models::SourcesResponse list_sources(project_id, page, per_page, model, collection_id, country_code, location_id, language_code, prompt, from, to, source_type, mention_filter, competitors, output, prompt_type, brand_kind, range)
+> models::SourcesResponse list_sources(project_id, page, per_page, model, collection_id, country_code, location_id, language_code, prompt, from, to, source_type, inline_only, mention_filter, competitors, output, prompt_type, brand_kind, range)
 List source URLs
+
+Paginated list of every URL extracted from AI responses. position is 1-based for visible inline citations and 0 for background source references consulted without a visible inline link. Pass inline_only=true to exclude background references.
 
 ### Parameters
 
@@ -378,6 +383,7 @@ Name | Type | Description  | Required | Notes
 **from** | Option<**chrono::DateTime<chrono::FixedOffset>**> | Start of the window. Sent alone, the window runs from it to the end of today. A from later than to, or a window longer than 1,500 days, returns 422 ERR_INVALID_PARAM. |  |
 **to** | Option<**chrono::DateTime<chrono::FixedOffset>**> | End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. Sent without from, the window covers the 30 days that end on it. |  |
 **source_type** | Option<**String**> | Filter by source ownership. Owned and competitor matching honor the project's exact-subdomain setting. Any other value, including a differently cased one, returns ERR_INVALID_PARAM. |  |
+**inline_only** | Option<**bool**> | When true, exclude background source references (position 0) and return visible inline citations (position >= 1) only. |  |[default to false]
 **mention_filter** | Option<**String**> | Filter by which brands are mentioned, as a two-axis matrix (your brand x competitors): mentions_you / not_mentions_you, mentions_competitor / not_mentions_competitor, and the four combined cells you_and_competitor, competitor_not_you (a rival wins and you are absent), you_not_competitor, no_brands (no tracked brand appears, i.e. open space; on answers, finished answers only). Combine with 'competitors' to narrow the competitor side to specific rivals; on a negative cell that reads 'none of these'. On /dimensions/sources it applies to the crawled content of each cited page instead of the answer text. The legacy value 'competitors_only' is still accepted as an alias of competitor_not_you. |  |
 **competitors** | Option<**String**> | Comma-separated competitor IDs (a malformed or unknown ID returns ERR_INVALID_PARAM) |  |
 **output** | Option<**String**> | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON. |  |

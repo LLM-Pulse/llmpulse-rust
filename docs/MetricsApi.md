@@ -241,10 +241,10 @@ Name | Type | Description  | Required | Notes
 
 ## get_top_sources
 
-> models::TopSourcesResponse get_top_sources(project_id, range, from, to, model, collection_id, country_code, location_id, language_code, prompt, prompt_type, brand_kind, sort, query, page, per_page, output, collection_ids, domains)
+> models::TopSourcesResponse get_top_sources(project_id, range, from, to, model, collection_id, country_code, location_id, language_code, prompt, prompt_type, brand_kind, sort, query, source_type, inline_only, page, per_page, output, collection_ids, domains)
 Top cited sources
 
-Registrable domains most frequently cited in AI responses for the project, including visible citations and background source references. This endpoint remains a domain rollup when exact-subdomain matching is enabled. Results can be sorted by total responses, average mention rate, or average visibility.
+Registrable domains most frequently cited in AI responses for the project, including visible inline citations (position >= 1) and background source references (position 0, consulted without a visible inline link) unless inline_only=true. Filter by source_type (owned, competitor, third_party, social_media, own_domain, ugc, background) and combine with inline_only=true to exclude background references. This endpoint remains a domain rollup when exact-subdomain matching is enabled. Results can be sorted by total responses, average mention rate, or average visibility.
 
 ### Parameters
 
@@ -265,6 +265,8 @@ Name | Type | Description  | Required | Notes
 **brand_kind** | Option<**String**> | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. |  |
 **sort** | Option<**String**> |  |  |[default to total_responses]
 **query** | Option<**String**> | Filter domains by case-insensitive partial match |  |
+**source_type** | Option<**String**> | Filter by source ownership or classification list (background keeps position-0 unlinked sources only). |  |
+**inline_only** | Option<**bool**> | When true, exclude background source references (position 0) and count visible inline citations (position >= 1) only. |  |[default to false]
 **page** | Option<**u32**> |  |  |[default to 1]
 **per_page** | Option<**u32**> |  |  |[default to 20]
 **output** | Option<**String**> | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON. |  |
