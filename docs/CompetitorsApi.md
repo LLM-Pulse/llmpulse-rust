@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**create_competitor**](CompetitorsApi.md#create_competitor) | **POST** /competitors | Add a competitor
 [**delete_competitor**](CompetitorsApi.md#delete_competitor) | **DELETE** /competitors/{id} | Delete a competitor
 [**get_competitor_details**](CompetitorsApi.md#get_competitor_details) | **GET** /dimensions/competitors/{id} | Competitor details
+[**list_competitor_content**](CompetitorsApi.md#list_competitor_content) | **GET** /competitors/content | List newly published competitor pages
 [**list_competitor_suggestions**](CompetitorsApi.md#list_competitor_suggestions) | **GET** /competitors/suggestions | List competitor suggestions
 [**list_competitors**](CompetitorsApi.md#list_competitors) | **GET** /dimensions/competitors | List competitors
 [**update_competitor**](CompetitorsApi.md#update_competitor) | **PATCH** /competitors/{id} | Update a competitor
@@ -90,6 +91,44 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::CompetitorDetails**](CompetitorDetails.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## list_competitor_content
+
+> models::CompetitorContentResponse list_competitor_content(project_id, range, from, to, competitor_id, cited, page, per_page, output)
+List newly published competitor pages
+
+Lists newly published pages detected on tracked competitor domains, newest first, along with whether this project's AI answers already cite each page (`cited`, `citations_count`), summary KPIs, and monitoring status per competitor. History is retained for 90 days. Available on all plans (MCP via OAuth works on every plan; REST API keys require Scale or above, or a grant), on white-label portals, and requires GEO Audits read permission for team members. When two tracked competitors share the same canonical site, unfiltered pages attribute to the first competitor alphabetically (pass `competitor_id` to filter to a specific competitor).
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**project_id** | **i32** | Project ID | [required] |
+**range** | Option<**u32**> | Number of days to look back, today included (alternative to from/to, which win when both are given). At most 90. Default 30. |  |
+**from** | Option<**chrono::NaiveDate**> | Start date (YYYY-MM-DD). Without from and to, the window is the last 30 days, today included; with only to, from is 30 days before today. |  |
+**to** | Option<**chrono::NaiveDate**> | End date (YYYY-MM-DD), inclusive. Defaults to today. |  |
+**competitor_id** | Option<**u32**> | Filter newly published pages to one tracked competitor id in the project. |  |
+**cited** | Option<**bool**> | When true, returns only newly published competitor pages already cited in this project's AI answers; when false, returns only uncited pages. |  |
+**page** | Option<**u32**> |  |  |[default to 1]
+**per_page** | Option<**u32**> |  |  |[default to 20]
+**output** | Option<**String**> | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON. |  |
+
+### Return type
+
+[**models::CompetitorContentResponse**](CompetitorContentResponse.md)
 
 ### Authorization
 
