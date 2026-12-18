@@ -21,7 +21,7 @@ Method | HTTP request | Description
 [**inspect_site_crawl_url**](SiteCrawlerApi.md#inspect_site_crawl_url) | **GET** /site_crawls/{id}/url | Inspect a single crawled URL (360-degree dossier)
 [**list_site_crawl_extractions**](SiteCrawlerApi.md#list_site_crawl_extractions) | **GET** /site_crawl_extractions | List custom Site Crawler extractions
 [**list_site_crawls**](SiteCrawlerApi.md#list_site_crawls) | **GET** /site_crawls | List Site Crawler runs
-[**query_site_crawl_urls**](SiteCrawlerApi.md#query_site_crawl_urls) | **POST** /site_crawls/{id}/urls/query | Query crawled URLs in DuckDB
+[**query_site_crawl_urls**](SiteCrawlerApi.md#query_site_crawl_urls) | **POST** /site_crawls/{id}/urls/query | Query crawled URLs
 [**run_site_crawl_extractions**](SiteCrawlerApi.md#run_site_crawl_extractions) | **POST** /site_crawls/{id}/extractions/run | Re-run custom extractions on 30-day HTML archive
 [**start_site_crawl**](SiteCrawlerApi.md#start_site_crawl) | **POST** /site_crawls | Start a Site Crawler run
 
@@ -96,7 +96,7 @@ Name | Type | Description  | Required | Notes
 > models::CreateSiteCrawlExport201Response create_site_crawl_export(id, create_site_crawl_export_request)
 Create a Site Crawler bulk export
 
-Creates an async (or inline for small files) DuckDB export uploaded to EU R2.
+Creates an async (or inline for small files) bulk export in Parquet or gzipped CSV format.
 
 ### Parameters
 
@@ -188,7 +188,7 @@ Name | Type | Description  | Required | Notes
 > models::GetSiteCrawl200Response get_site_crawl(id, project_id, include_overview, logs_days)
 Get a Site Crawler run summary
 
-Returns the complete summary for one crawl run (or `latest`), including category Health Scores, robots.txt diff and optional DuckDB overview distributions.
+Returns the complete summary for one crawl run (or `latest`), including category Health Scores, robots.txt diff and optional overview distributions.
 
 ### Parameters
 
@@ -221,7 +221,7 @@ Name | Type | Description  | Required | Notes
 > models::CreateSiteCrawlExport201Response get_site_crawl_export(id, export_id, project_id)
 Get Site Crawler export status & download URL
 
-Returns the current status, row count, file size and a fresh presigned EU R2 download URL for an export.
+Returns the current status, row count, file size and a fresh download URL for an export.
 
 ### Parameters
 
@@ -253,7 +253,7 @@ Name | Type | Description  | Required | Notes
 > models::GetSiteCrawlInlinks200Response get_site_crawl_inlinks(id, project_id, url_id, path, limit, offset, output)
 List internal body inlinks for a URL
 
-Lists internal body inlinks to a target URL from `inlinks.parquet`. Supports `output=flat` and `output=csv`.
+Lists internal body inlinks pointing to a target URL. Supports `output=flat` and `output=csv`.
 
 ### Parameters
 
@@ -327,7 +327,7 @@ Name | Type | Description  | Required | Notes
 > models::GetSiteCrawlLiveTelemetry200Response get_site_crawl_live_telemetry(id, project_id)
 Get live Site Crawler telemetry
 
-Returns a real-time telemetry snapshot from the Rust crawler / Redis with zero Postgres write overhead.
+Returns a real-time telemetry snapshot for an active or recently finished crawl run.
 
 ### Parameters
 
@@ -358,7 +358,7 @@ Name | Type | Description  | Required | Notes
 > models::GetSiteCrawlLogsJoin200Response get_site_crawl_logs_join(id, project_id, logs_days, sample_limit)
 Get Crawl x Logs cross-join report
 
-Cross-joins the crawl's `pages.parquet` with Agent Analytics server logs on `url_hash` inside DuckDB.
+Cross-joins crawled pages with Agent Analytics server logs to measure bot coverage, crawl waste and orphan URLs.
 
 ### Parameters
 
@@ -388,10 +388,10 @@ Name | Type | Description  | Required | Notes
 
 ## get_site_crawl_page_content
 
-> models::GetSiteCrawlPageContent200Response get_site_crawl_page_content(id, project_id, url_id, path, content_format, max_chars, compare_run_id)
+> models::GetSiteCrawlPageContent200Response get_site_crawl_page_content(id, project_id, url_id, path, content_format, source, diff_mode, max_chars, compare_run_id)
 Fetch archived page Markdown or HTML (+ optional diff)
 
-Reads a single crawled page from the 30-day zstd-compressed EU R2 HTML archive via HTTP Range request, returning clean Markdown (`content_format=markdown`) or HTML, plus an optional unified diff against `compare_run_id`.
+Reads a single crawled page from the 30-day HTML archive (`source=raw` or `source=rendered`), returning clean Markdown (`content_format=markdown`) or HTML, plus an optional unified diff against `compare_run_id` (`diff_mode=previous_run`) or between raw HTTP and JavaScript-rendered HTML (`diff_mode=raw_vs_rendered`).
 
 ### Parameters
 
@@ -403,6 +403,8 @@ Name | Type | Description  | Required | Notes
 **url_id** | Option<**String**> |  |  |
 **path** | Option<**String**> |  |  |
 **content_format** | Option<**String**> |  |  |[default to markdown]
+**source** | Option<**String**> |  |  |[default to raw]
+**diff_mode** | Option<**String**> |  |  |
 **max_chars** | Option<**u32**> |  |  |[default to 12000]
 **compare_run_id** | Option<**String**> |  |  |
 
@@ -427,7 +429,7 @@ Name | Type | Description  | Required | Notes
 > models::GetSiteCrawlSegments200Response get_site_crawl_segments(id, project_id, dimension_id, logs_days, output)
 Get Site Crawler metrics by URL Segment
 
-Evaluates a project's Shared URL Segmentation dimension against the crawl run in DuckDB. Supports `output=flat` and `output=csv`.
+Evaluates a project's Shared URL Segmentation dimension against the crawl run. Supports `output=flat` and `output=csv`.
 
 ### Parameters
 
@@ -594,9 +596,9 @@ Name | Type | Description  | Required | Notes
 ## query_site_crawl_urls
 
 > models::QuerySiteCrawlUrls200Response query_site_crawl_urls(id, query_site_crawl_urls_request, output)
-Query crawled URLs in DuckDB
+Query crawled URLs
 
-Read-only POST endpoint that queries crawled URLs in DuckDB using structured AND/OR filters, presets, or natural-language queries. Supports `output=flat` and `output=csv`.
+Read-only POST endpoint that queries crawled URLs using structured AND/OR filters, presets, or natural-language queries. Supports `output=flat` and `output=csv`.
 
 ### Parameters
 
@@ -625,10 +627,10 @@ Name | Type | Description  | Required | Notes
 
 ## run_site_crawl_extractions
 
-> models::RunSiteCrawlExtractions200Response run_site_crawl_extractions(id, send_custom_report_request)
+> models::RunSiteCrawlExtractions200Response run_site_crawl_extractions(id, run_site_crawl_extractions_request)
 Re-run custom extractions on 30-day HTML archive
 
-Scans archived HTML bundles in EU R2 for the crawl run and regenerates `custom_extracts.parquet`.
+Scans archived raw or JavaScript-rendered HTML snapshots (`source=raw|rendered`) for the crawl run and regenerates custom extraction results.
 
 ### Parameters
 
@@ -636,7 +638,7 @@ Scans archived HTML bundles in EU R2 for the crawl run and regenerates `custom_e
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **id** | **String** |  | [required] |
-**send_custom_report_request** | [**SendCustomReportRequest**](SendCustomReportRequest.md) |  | [required] |
+**run_site_crawl_extractions_request** | [**RunSiteCrawlExtractionsRequest**](RunSiteCrawlExtractionsRequest.md) |  | [required] |
 
 ### Return type
 
@@ -659,7 +661,7 @@ Name | Type | Description  | Required | Notes
 > models::StartSiteCrawl200Response start_site_crawl(start_site_crawl_request)
 Start a Site Crawler run
 
-Starts a new Site Crawler run for the project in `standard`, `list`, or `sitemap_only` mode. Pass `dry_run: true` to validate monthly crawl envelope usage and RPS caps without starting a crawl.
+Starts a new Site Crawler run for the project in `standard`, `list`, or `sitemap_only` mode with optional JavaScript rendering (`render_mode`: `off`, `smart`, or `full`). Pass `dry_run: true` to validate monthly crawl envelope usage and RPS caps without starting a crawl.
 
 ### Parameters
 

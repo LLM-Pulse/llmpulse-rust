@@ -4,9 +4,13 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**create_agent_traffic_export**](AiAgentTrafficApi.md#create_agent_traffic_export) | **POST** /agent_traffic/exports | Create an Agent Analytics bulk export (Scale plan or above)
 [**create_url_segmentation**](AiAgentTrafficApi.md#create_url_segmentation) | **POST** /url_segmentations | Create a Shared URL Segmentation (Scale plan or above)
 [**delete_url_segmentation**](AiAgentTrafficApi.md#delete_url_segmentation) | **DELETE** /url_segmentations/{id} | Delete a Shared URL Segmentation (Scale plan or above)
 [**get_agent_traffic**](AiAgentTrafficApi.md#get_agent_traffic) | **GET** /metrics/agent_traffic | AI bot crawler traffic (Scale plan or above)
+[**get_agent_traffic_diagnostics**](AiAgentTrafficApi.md#get_agent_traffic_diagnostics) | **GET** /agent_traffic/diagnostics | Agent crawl diagnostics & waste audit (Scale plan or above)
+[**get_agent_traffic_export**](AiAgentTrafficApi.md#get_agent_traffic_export) | **GET** /agent_traffic/exports/{export_id} | Get an Agent Analytics export status & download URL (Scale plan or above)
+[**get_agent_traffic_referrals**](AiAgentTrafficApi.md#get_agent_traffic_referrals) | **GET** /agent_traffic/referrals | Crawl-to-Human-Referral Ratio by AI operator (Scale plan or above)
 [**get_agent_traffic_segments**](AiAgentTrafficApi.md#get_agent_traffic_segments) | **GET** /agent_traffic/segments | Segmented AI bot & crawler traffic (Scale plan or above)
 [**get_ai_traffic**](AiAgentTrafficApi.md#get_ai_traffic) | **GET** /metrics/ai_traffic | AI referral traffic (Scale plan or above)
 [**get_web_analytics_schema**](AiAgentTrafficApi.md#get_web_analytics_schema) | **GET** /web_analytics/schema | Web analytics query format (Growth+)
@@ -17,6 +21,36 @@ Method | HTTP request | Description
 [**query_web_analytics**](AiAgentTrafficApi.md#query_web_analytics) | **POST** /web_analytics/query | Live web analytics query (Growth+)
 [**update_url_segmentation**](AiAgentTrafficApi.md#update_url_segmentation) | **PATCH** /url_segmentations/{id} | Update a Shared URL Segmentation (Scale plan or above)
 
+
+
+## create_agent_traffic_export
+
+> models::AgentTrafficExportResponse create_agent_traffic_export(agent_traffic_export_create_request)
+Create an Agent Analytics bulk export (Scale plan or above)
+
+Creates an Agent Analytics bulk export in EU R2 storage (csv.gz, csv, or Enterprise-only parquet) across 6 datasets (per_url, bots_summary, segments_breakdown, crawl_x_logs, diagnostics_waste, referrals_ratio). Self-Serve accounts export up to 14 days and Googlebot + OAI-SearchBot in csv.gz/csv; Enterprise unlocks all 47 bots, 180 days, parquet, and crawl_x_logs. Requires a read_write API key and the Scale plan or above.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**agent_traffic_export_create_request** | [**AgentTrafficExportCreateRequest**](AgentTrafficExportCreateRequest.md) |  | [required] |
+
+### Return type
+
+[**models::AgentTrafficExportResponse**](AgentTrafficExportResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## create_url_segmentation
@@ -117,6 +151,113 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## get_agent_traffic_diagnostics
+
+> models::AgentTrafficDiagnosticsResponse get_agent_traffic_diagnostics(project_id, range, from, to, bot, bot_category, host, dimension, segment, verified_only, granularity)
+Agent crawl diagnostics & waste audit (Scale plan or above)
+
+Crawl health diagnostics for AI bots and search crawlers: waste scorecard (2xx/3xx/4xx/5xx), exact HTTP status codes, bot verification breakdown (RFC 9421, IP CIDR, edge, unverified), TTFB latency histogram, content-type buckets, cache statuses, HTTP methods, and slowest URLs. Requires the Scale plan or above and a connected or imported agent traffic source.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**project_id** | **i32** | Project ID | [required] |
+**range** | Option<**i32**> | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. |  |
+**from** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  |  |
+**to** | Option<**chrono::DateTime<chrono::FixedOffset>**> | End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. |  |
+**bot** | Option<**String**> | Filter by bot slug (e.g. googlebot, oai_searchbot, gptbot). |  |
+**bot_category** | Option<**String**> | Filter by bot intent category. |  |
+**host** | Option<**String**> | Filter by exact host. |  |
+**dimension** | Option<**String**> | Optional Shared URL segmentation dimension slug. |  |
+**segment** | Option<**String**> | Optional segment slug filter within the dimension. |  |
+**verified_only** | Option<**bool**> | Only include requests verified as authentic crawlers. |  |[default to false]
+**granularity** | Option<**String**> |  |  |
+
+### Return type
+
+[**models::AgentTrafficDiagnosticsResponse**](AgentTrafficDiagnosticsResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_agent_traffic_export
+
+> models::AgentTrafficExportResponse get_agent_traffic_export(project_id, export_id)
+Get an Agent Analytics export status & download URL (Scale plan or above)
+
+Returns the status, row count, file size, expiry, and a fresh presigned download URL for a completed Agent Analytics export. Requires the Scale plan or above.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**project_id** | **i32** | Project ID | [required] |
+**export_id** | **String** | Export public_id (e.g. aae_...). | [required] |
+
+### Return type
+
+[**models::AgentTrafficExportResponse**](AgentTrafficExportResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_agent_traffic_referrals
+
+> models::AgentTrafficReferralsResponse get_agent_traffic_referrals(project_id, range, from, to, dimension, segment, output)
+Crawl-to-Human-Referral Ratio by AI operator (Scale plan or above)
+
+Compares AI bot crawl volume against human referral visits by operator (OpenAI, Anthropic, Perplexity, Google, Bing), combining server-log human referrers and connected GA4 AI referral sessions. Supports output=flat and output=csv. Requires the Scale plan or above and a connected or imported agent traffic source.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**project_id** | **i32** | Project ID | [required] |
+**range** | Option<**i32**> | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. |  |
+**from** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  |  |
+**to** | Option<**chrono::DateTime<chrono::FixedOffset>**> | End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. |  |
+**dimension** | Option<**String**> | Optional Shared URL segmentation dimension slug. |  |
+**segment** | Option<**String**> | Optional segment slug filter within the dimension. |  |
+**output** | Option<**String**> | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON. |  |
+
+### Return type
+
+[**models::AgentTrafficReferralsResponse**](AgentTrafficReferralsResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## get_agent_traffic_segments
 
 > models::AgentTrafficSegmentsResponse get_agent_traffic_segments(project_id, range, from, to, dimension, bot, company, host, path, path_match, status, verified_only, active_pages_only, output)
@@ -140,8 +281,8 @@ Name | Type | Description  | Required | Notes
 **path** | Option<**String**> | Filter by URL path (substring match by default; exact match when path_match=exact). |  |
 **path_match** | Option<**String**> | How to match the path filter. |  |[default to contains]
 **status** | Option<**String**> | Filter to URLs with hits in a specific HTTP status class. |  |
-**verified_only** | Option<**bool**> | Restrict to requests verified as authentic crawlers (served by the log analytics engine; returns empty in legacy PostgreSQL fallback). |  |[default to false]
-**active_pages_only** | Option<**bool**> | Restrict to Active Pages (crawled URLs that also received search or AI referral traffic; served by the log analytics engine, returns empty in legacy PostgreSQL fallback). |  |[default to false]
+**verified_only** | Option<**bool**> | Restrict to requests verified as authentic crawlers. |  |[default to false]
+**active_pages_only** | Option<**bool**> | Restrict to Active Pages (crawled URLs that also received search or AI referral traffic). |  |[default to false]
 **output** | Option<**String**> | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON. |  |
 
 ### Return type
@@ -281,8 +422,8 @@ Name | Type | Description  | Required | Notes
 **status** | Option<**String**> | Filter to URLs with hits in a specific HTTP status class. |  |
 **dimension** | Option<**String**> | Shared URL segmentation dimension slug (defaults to the project's primary shared dimension; pass none to disable). |  |
 **segment** | Option<**String**> | Filter to a single segment slug within the active dimension (including __other__). |  |
-**verified_only** | Option<**bool**> | Restrict to requests verified as authentic crawlers (served by the log analytics engine; returns empty in legacy PostgreSQL fallback). |  |[default to false]
-**active_pages_only** | Option<**bool**> | Restrict to Active Pages (crawled URLs that also received search or AI referral traffic; served by the log analytics engine, returns empty in legacy PostgreSQL fallback). |  |[default to false]
+**verified_only** | Option<**bool**> | Restrict to requests verified as authentic crawlers. |  |[default to false]
+**active_pages_only** | Option<**bool**> | Restrict to Active Pages (crawled URLs that also received search or AI referral traffic). |  |[default to false]
 **sort** | Option<**String**> | Sort field (default requests for aggregated, day for by_day; day is valid only when view=by_day). |  |
 **sort_dir** | Option<**String**> | Sort direction. |  |[default to desc]
 **page** | Option<**u32**> |  |  |[default to 1]

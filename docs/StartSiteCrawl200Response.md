@@ -7,6 +7,8 @@ Name | Type | Description | Notes
 **project_id** | **i32** |  | 
 **dry_run** | **bool** |  | 
 **mode** | Option<**String**> |  | [optional]
+**render_mode** | Option<**String**> |  | [optional]
+**max_rendered_urls** | Option<**i32**> |  | [optional]
 **start_url** | Option<**String**> |  | [optional]
 **max_urls** | Option<**i32**> |  | [optional]
 **max_depth** | Option<**i32**> |  | [optional]

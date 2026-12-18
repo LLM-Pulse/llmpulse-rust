@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **project_id** | Option<**i32**> |  | [optional]
 **from** | Option<**chrono::NaiveDate**> |  | [optional]
 **to** | Option<**chrono::NaiveDate**> |  | [optional]
-**tier** | Option<**Tier**> |  (enum: self_serve, grandfathered, enterprise) | [optional]
+**tier** | Option<**Tier**> |  (enum: self_serve, enterprise) | [optional]
 **clamped** | Option<**bool**> |  | [optional]
 **dimension** | Option<[**models::AgentTrafficSegmentsDimension**](AgentTrafficSegmentsDimension.md)> |  | [optional]
 **totals** | Option<[**models::AgentTrafficTotals**](AgentTrafficTotals.md)> |  | [optional]

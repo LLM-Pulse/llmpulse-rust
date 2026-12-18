@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **from** | Option<**chrono::NaiveDate**> |  | [optional]
 **to** | Option<**chrono::NaiveDate**> |  | [optional]
 **view** | Option<**View**> |  (enum: aggregated, by_day) | [optional]
-**tier** | Option<**Tier**> |  (enum: self_serve, grandfathered, enterprise) | [optional]
+**tier** | Option<**Tier**> |  (enum: self_serve, enterprise) | [optional]
 **clamped** | Option<**bool**> |  | [optional]
 **dimension** | Option<**String**> |  | [optional]
 **segment** | Option<**String**> |  | [optional]

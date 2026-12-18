@@ -7,6 +7,8 @@ Name | Type | Description | Notes
 **project_id** | **i32** |  | 
 **start_url** | Option<**String**> |  | [optional]
 **mode** | Option<**Mode**> |  (enum: standard, list, sitemap_only) | [optional]
+**render_mode** | Option<**RenderMode**> |  (enum: off, smart, full) | [optional]
+**max_rendered_urls** | Option<**u32**> |  | [optional]
 **max_urls** | Option<**u32**> |  | [optional]
 **max_depth** | Option<**u32**> |  | [optional]
 **max_rps** | Option<**f64**> |  | [optional]
